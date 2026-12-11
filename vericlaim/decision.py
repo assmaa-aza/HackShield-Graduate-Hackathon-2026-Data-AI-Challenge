@@ -28,17 +28,35 @@ def assess(incident: dict[str, Any], policy: dict[str, Any], clauses: list[dict[
         form = vals["incident_date"][0]
         doc = vals["document_date"][0]
         try:
-            delta = abs((date.fromisoformat(form["attributes"]["incident_date"]) -
-                         date.fromisoformat(doc["attributes"]["document_date"])).days)
+            delta = (date.fromisoformat(doc["attributes"]["document_date"]) -
+                     date.fromisoformat(form["attributes"]["incident_date"])).days
         except (ValueError, TypeError):
             delta = 0
-        if delta > 30:
+        if delta < 0 or delta > 30:
+            expl = ("The supporting document is dated before the incident." if delta < 0
+                    else "The supporting document is dated more than 30 days after the incident.")
             inconsistencies.append({"type": "date_mismatch", "values": [form["attributes"]["incident_date"], doc["attributes"]["document_date"]],
                                     "evidence_ids": [form["evidence_id"], doc["evidence_id"]], "severity": "medium",
-                                    "explanation": "Incident and supporting document dates differ by more than 30 days."})
+                                    "explanation": expl})
             fraud_indicators.append({"indicator": "date_mismatch", "weight": 0.4,
-                                     "explanation": "The dates differ materially and should be checked.",
-                                     "evidence_ids": [form["evidence_id"], doc["evidence_id"]], "kind": "observed_fact"})
+                                     "explanation": expl + " It should be verified; it is not proof of fraud.",
+                                     "evidence_ids": [form["evidence_id"], doc["evidence_id"]], "kind": "observed_fact"}) 
+
+    images = [e for e in evidences if e.get("source_type") == "image" and "label" in e.get("attributes", {})]
+    if incident.get("type") == "collision" and vals["estimated_amount_eur"] and images:
+        form = vals["estimated_amount_eur"][0]
+        if form["attributes"]["estimated_amount_eur"] > 0:
+            for img in images:
+                label = img["attributes"]["label"].lower()
+                if any(k in label for k in ("aucun dommage", "sans dommage", "no damage", "intact")):
+                    inconsistencies.append({"type": "declared_vs_visible_damage",
+                        "values": [f"declared amount {form['attributes']['estimated_amount_eur']} EUR", "image label: no notable damage"],
+                        "evidence_ids": [form["evidence_id"], img["evidence_id"]], "severity": "high",
+                        "explanation": "A collision with a repair amount is declared, but the image shows no notable damage."})
+                    fraud_indicators.append({"indicator": "declared_vs_visible_damage", "weight": 0.4,
+                        "explanation": "Declared damage is not visible in the supplied image; verification needed, not proof of fraud.",
+                        "evidence_ids": [form["evidence_id"], img["evidence_id"]], "kind": "observed_fact"})
+                    break
     missing_repair_evidence = incident.get("type") == "collision" and not vals["amount_eur"]
     score = min(1.0, sum(i["weight"] for i in fraud_indicators))
     band = "high" if score >= 0.6 else "medium" if score >= 0.3 else "low"
@@ -60,10 +78,11 @@ def assess(incident: dict[str, Any], policy: dict[str, Any], clauses: list[dict[
         decision, reason = "needs_human_review", "A required input is missing or invalid."
     elif not extraction_ok:
         decision, reason = "needs_human_review", "Required information could not be extracted reliably."
-    elif missing_repair_evidence:
-        decision, reason = "needs_human_review", "Repair evidence is missing; clause C-03 requires human review."
     elif inconsistencies:
         decision, reason = "needs_human_review", "Material cross-document inconsistencies require human verification."
+    elif missing_repair_evidence:
+        decision, reason = "needs_human_review", "Repair evidence is missing; clause C-03 requires human review."
+    
     elif incident_type == "mechanical_failure" and "C-02" in refs and "collision_damage" not in coverage:
         decision, reason = "not_covered", "The policy's verified mechanical-failure exclusion applies."
     elif incident_type == "collision" and effective and "collision_damage" in coverage and "C-01" in refs:

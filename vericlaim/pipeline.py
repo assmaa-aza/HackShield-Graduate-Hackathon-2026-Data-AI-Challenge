@@ -6,8 +6,7 @@ from pathlib import Path
 from typing import Any
 from .decision import assess, blind_arbiter
 from .evidence import EvidenceError, EvidenceStore
-from .extractors import add_clause_evidence, add_form_evidence, add_svg_evidence, add_text_evidence, validate_file
-
+from .extractors import add_clause_evidence, add_form_evidence, add_raster_evidence, add_svg_evidence, add_text_evidence, validate_file
 def process_claim(claim: dict[str,Any], policy: dict[str,Any], dataset_root: Path, contract_path: Path, expected: dict[str,Any]|None=None) -> dict[str,Any]:
     store=EvidenceStore(claim["claim_id"]); statuses=[]; files=[]; extraction_ok=True
     add_form_evidence(store,claim,"claims.json")
@@ -18,7 +17,9 @@ def process_claim(claim: dict[str,Any], policy: dict[str,Any], dataset_root: Pat
         except (ValueError,OSError) as exc: statuses.append({"file":name,"status":"invalid_input","error":str(exc)})
     for path,kind in files:
         try:
-            if kind=="image": add_svg_evidence(store,path)
+            if kind=="image":
+                if path.suffix.lower()==".svg": add_svg_evidence(store,path)
+                else: add_raster_evidence(store,path)
             elif kind=="pdf": add_text_evidence(store,path)
         except (ValueError,OSError,UnicodeError) as exc:
             extraction_ok=False
@@ -46,8 +47,19 @@ def process_official_dataset(repo_root: Path) -> list[dict[str,Any]]:
     ps={p["policy_id"]:p for p in policies}; es={e["claim_id"]:e for e in expected}; contract=root/"contracts"/"auto-policy-synthetic.md"
     reports=[]
     for c in claims:
+        policy=ps.get(c["policy_id"])
+        if policy is None:
+            reports.append({"claim_id":c["claim_id"],"files":[],"evidence":[],
+                "coverage":{"decision":"needs_human_review","policy_references":[]},
+                "inconsistencies":[],"coherence":{"status":"ambiguous","issues":[]},
+                "decision":{"decision":"needs_human_review","reason":"invalid_input: unknown policy_id "+str(c["policy_id"]),
+                    "supporting_evidence_ids":[],"policy_references":[],
+                    "fraud_risk":{"score":0,"band":"low","thresholds":{"medium":0.3,"high":0.6},"indicators":[]},
+                    "review_reasons":["invalid_input"]},
+                "limitations":["Policy not found; no automatic decision."],"processing_ms":0})
+            continue
         start=time.perf_counter()
-        report=process_claim(c,ps[c["policy_id"]],root,contract,es.get(c["claim_id"]))
+        report=process_claim(c,policy,root,contract,es.get(c["claim_id"]))
         report["processing_ms"]=round((time.perf_counter()-start)*1000,3)
         reports.append(report)
     return reports
