@@ -10,23 +10,9 @@ an automatic decision.
 
 | | |
 |---|---|
-| Team | _TEAM NAME (as registered)_ |
-| Branch | `BRANCH_<Team-Name-With-Hyphens>` |
-| Members | _Name 1, Name 2, Name 3_ |
-
----
-
-## Demo
-
-| Overview of the claims | Claim detail (CLM-SYN-003) |
-|---|---|
-| ![Overview](docs/screenshots/overview.png) | ![Claim detail](docs/screenshots/claim_detail.png) |
-
-| Simulator with document upload | Metrics |
-|---|---|
-| ![Simulator](docs/screenshots/simulator.png) | ![Metrics](docs/screenshots/metrics.png) |
-
-![Architecture](docs/screenshots/architecture.png)
+| Team | Dataduo |
+| Branch | `BRANCH_Dataduo` |
+| Members | Assmaa Azaroual & Basma elmghari |
 
 ---
 
@@ -144,7 +130,7 @@ vericlaim/
   cli.py          Command line runner
 tests/            Automated tests
 app.py            Streamlit demonstration
-docs/             Report (PDF) and screenshots
+docs/             Report (PDF)
 data/             Official synthetic dataset (VehiDE is not versioned)
 ```
 
