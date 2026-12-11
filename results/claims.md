@@ -34,8 +34,8 @@ Faits extraits et inférences du système sont présentés séparément.
 
 ## CLM-SYN-002
 
-**Décision :** `needs_human_review` — Repair evidence is missing; clause C-03 requires human review.
-**Risque (heuristique) :** low (0.00)
+**Décision :** `needs_human_review` — Material cross-document inconsistencies require human verification.
+**Risque (heuristique) :** medium (0.40)
 **Clauses :** C-01, C-03, C-04, C-05
 
 ### Faits extraits
@@ -54,7 +54,7 @@ Faits extraits et inférences du système sont présentés séparément.
 
 ### Incohérences
 
-- Aucune détectée.
+- A collision with a repair amount is declared, but the image shows no notable damage. (preuves : ev-form-claims-json-estimated-amount-eur-3763ee, ev-image-damage-front-bumper-svg-svg-label-30214d)
 
 ### Limites
 
@@ -64,7 +64,7 @@ Faits extraits et inférences du système sont présentés séparément.
 ## CLM-SYN-003
 
 **Décision :** `needs_human_review` — Material cross-document inconsistencies require human verification.
-**Risque (heuristique) :** high (0.60)
+**Risque (heuristique) :** high (1.00)
 **Clauses :** C-01, C-03, C-04, C-05
 
 ### Faits extraits
@@ -85,6 +85,7 @@ Faits extraits et inférences du système sont présentés séparément.
 ### Incohérences
 
 - Declared claim amount differs materially from repair estimate. (preuves : ev-form-claims-json-estimated-amount-eur-3763ee, ev-doc-repair-estimate-txt-text-41a7d2)
+- The supporting document is dated before the incident. (preuves : ev-form-claims-json-incident-date-626e52, ev-doc-repair-estimate-txt-text-41a7d2)
 
 ### Limites
 

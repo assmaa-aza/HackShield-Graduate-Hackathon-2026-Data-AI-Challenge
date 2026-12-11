@@ -1,0 +1,65 @@
+{
+  "n_claims": 4,
+  "n_labeled": 2,
+  "decision_accuracy": 1.0,
+  "human_review_rate": 0.5,
+  "avg_ms": 9.09,
+  "max_ms": 15.63,
+  "confusion_matrix": {
+    "covered": {
+      "covered": 1,
+      "not_covered": 0
+    },
+    "not_covered": {
+      "covered": 0,
+      "not_covered": 1
+    }
+  },
+  "cases": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "expected": "covered",
+      "actual": "covered",
+      "correct": true,
+      "fraud_band": "low",
+      "fraud_score": 0,
+      "review_reasons": [],
+      "processing_ms": 15.633
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "expected": null,
+      "actual": "needs_human_review",
+      "correct": null,
+      "fraud_band": "medium",
+      "fraud_score": 0.4,
+      "review_reasons": [
+        "Material cross-document inconsistencies require human verification."
+      ],
+      "processing_ms": 6.05
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "expected": null,
+      "actual": "needs_human_review",
+      "correct": null,
+      "fraud_band": "high",
+      "fraud_score": 1.0,
+      "review_reasons": [
+        "Material cross-document inconsistencies require human verification.",
+        "High heuristic fraud risk requires review; it does not determine coverage."
+      ],
+      "processing_ms": 9.212
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "expected": "not_covered",
+      "actual": "not_covered",
+      "correct": true,
+      "fraud_band": "low",
+      "fraud_score": 0,
+      "review_reasons": [],
+      "processing_ms": 5.468
+    }
+  ]
+}

@@ -221,7 +221,7 @@
         "C-05"
       ]
     },
-    "processing_ms": 109.275
+    "processing_ms": 15.633
   },
   {
     "claim_id": "CLM-SYN-002",
@@ -375,14 +375,42 @@
         "C-05"
       ]
     },
-    "inconsistencies": [],
+    "inconsistencies": [
+      {
+        "type": "declared_vs_visible_damage",
+        "values": [
+          "declared amount 4200 EUR",
+          "image label: no notable damage"
+        ],
+        "evidence_ids": [
+          "ev-form-claims-json-estimated-amount-eur-3763ee",
+          "ev-image-damage-front-bumper-svg-svg-label-30214d"
+        ],
+        "severity": "high",
+        "explanation": "A collision with a repair amount is declared, but the image shows no notable damage."
+      }
+    ],
     "coherence": {
-      "status": "consistent",
-      "issues": []
+      "status": "inconsistent",
+      "issues": [
+        {
+          "type": "declared_vs_visible_damage",
+          "values": [
+            "declared amount 4200 EUR",
+            "image label: no notable damage"
+          ],
+          "evidence_ids": [
+            "ev-form-claims-json-estimated-amount-eur-3763ee",
+            "ev-image-damage-front-bumper-svg-svg-label-30214d"
+          ],
+          "severity": "high",
+          "explanation": "A collision with a repair amount is declared, but the image shows no notable damage."
+        }
+      ]
     },
     "decision": {
       "decision": "needs_human_review",
-      "reason": "Repair evidence is missing; clause C-03 requires human review.",
+      "reason": "Material cross-document inconsistencies require human verification.",
       "supporting_evidence_ids": [
         "ev-form-claims-json-incident-date-626e52",
         "ev-form-claims-json-incident-type-1b283d",
@@ -403,16 +431,27 @@
         "C-05"
       ],
       "fraud_risk": {
-        "score": 0,
-        "band": "low",
+        "score": 0.4,
+        "band": "medium",
         "thresholds": {
           "medium": 0.3,
           "high": 0.6
         },
-        "indicators": []
+        "indicators": [
+          {
+            "indicator": "declared_vs_visible_damage",
+            "weight": 0.4,
+            "explanation": "Declared damage is not visible in the supplied image; verification needed, not proof of fraud.",
+            "evidence_ids": [
+              "ev-form-claims-json-estimated-amount-eur-3763ee",
+              "ev-image-damage-front-bumper-svg-svg-label-30214d"
+            ],
+            "kind": "observed_fact"
+          }
+        ]
       },
       "review_reasons": [
-        "Repair evidence is missing; clause C-03 requires human review."
+        "Material cross-document inconsistencies require human verification."
       ]
     },
     "limitations": [
@@ -428,7 +467,7 @@
         "C-03"
       ]
     },
-    "processing_ms": 26.455
+    "processing_ms": 6.05
   },
   {
     "claim_id": "CLM-SYN-003",
@@ -612,6 +651,19 @@
         ],
         "severity": "high",
         "explanation": "Declared claim amount differs materially from repair estimate."
+      },
+      {
+        "type": "date_mismatch",
+        "values": [
+          "2026-11-25",
+          "2026-11-18"
+        ],
+        "evidence_ids": [
+          "ev-form-claims-json-incident-date-626e52",
+          "ev-doc-repair-estimate-txt-text-41a7d2"
+        ],
+        "severity": "medium",
+        "explanation": "The supporting document is dated before the incident."
       }
     ],
     "coherence": {
@@ -629,6 +681,19 @@
           ],
           "severity": "high",
           "explanation": "Declared claim amount differs materially from repair estimate."
+        },
+        {
+          "type": "date_mismatch",
+          "values": [
+            "2026-11-25",
+            "2026-11-18"
+          ],
+          "evidence_ids": [
+            "ev-form-claims-json-incident-date-626e52",
+            "ev-doc-repair-estimate-txt-text-41a7d2"
+          ],
+          "severity": "medium",
+          "explanation": "The supporting document is dated before the incident."
         }
       ]
     },
@@ -656,7 +721,7 @@
         "C-05"
       ],
       "fraud_risk": {
-        "score": 0.6,
+        "score": 1.0,
         "band": "high",
         "thresholds": {
           "medium": 0.3,
@@ -669,6 +734,16 @@
             "explanation": "A material amount discrepancy needs verification; it is not proof of fraud.",
             "evidence_ids": [
               "ev-form-claims-json-estimated-amount-eur-3763ee",
+              "ev-doc-repair-estimate-txt-text-41a7d2"
+            ],
+            "kind": "observed_fact"
+          },
+          {
+            "indicator": "date_mismatch",
+            "weight": 0.4,
+            "explanation": "The supporting document is dated before the incident. It should be verified; it is not proof of fraud.",
+            "evidence_ids": [
+              "ev-form-claims-json-incident-date-626e52",
               "ev-doc-repair-estimate-txt-text-41a7d2"
             ],
             "kind": "observed_fact"
@@ -694,7 +769,7 @@
         "C-04"
       ]
     },
-    "processing_ms": 186.396
+    "processing_ms": 9.212
   },
   {
     "claim_id": "CLM-SYN-004",
@@ -899,6 +974,6 @@
         "C-02"
       ]
     },
-    "processing_ms": 18.455
+    "processing_ms": 5.468
   }
 ]

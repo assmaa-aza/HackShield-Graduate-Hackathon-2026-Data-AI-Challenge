@@ -5,16 +5,15 @@ from pathlib import Path
 from typing import Any
 from .evidence import Evidence, EvidenceStore
 
-SUPPORTED = {".json", ".txt", ".md", ".svg", ".jpg", ".jpeg", ".png"}
+SUPPORTED = {".json", ".txt", ".md", ".svg", ".jpg", ".jpeg", ".png", ".pdf"}
 MAX_FILE_BYTES = 2_000_000
 MAX_IMAGE_BYTES = 20_000_000
 
 def classify(path: Path) -> str:
     if path.suffix.lower() not in SUPPORTED:
         raise ValueError(f"invalid_input: unsupported file type {path.suffix or '(none)'}")
-    return {".json":"form", ".txt":"pdf", ".md":"contract", ".svg":"image",
+    return {".json":"form", ".txt":"pdf", ".pdf":"pdf", ".md":"contract", ".svg":"image",
             ".jpg":"image", ".jpeg":"image", ".png":"image"}[path.suffix.lower()]
-
 def validate_file(path: Path, root: Path) -> str:
     try:
         p = path.resolve(strict=True); p.relative_to(root.resolve(strict=True))
@@ -47,8 +46,18 @@ def _parse_amount(raw: str) -> int | float:
         if len(tail) not in (1, 2): s = s.replace(".", "")
     v = float(s)
     return int(v) if v == int(v) else v
+def _read_text(path: Path) -> str:
+    if path.suffix.lower() == ".pdf":
+        try:
+            from pypdf import PdfReader
+            return "\n".join((p.extract_text() or "") for p in PdfReader(str(path)).pages)
+        except ImportError as exc:
+            raise ValueError("extraction_failed: pypdf is not installed") from exc
+        except Exception as exc:
+            raise ValueError(f"extraction_failed: unreadable PDF {path.name}") from exc
+    return path.read_text(encoding="utf-8")
 def add_text_evidence(store: EvidenceStore, path: Path, source_type: str="pdf") -> None:
-    text=path.read_text(encoding="utf-8")
+    text=_read_text(path)
     if not text.strip(): raise ValueError(f"extraction_failed: empty text document {path.name}")
     m=re.search(r"(?:total|montant)[^\d]*(\d[\d ,.]*?)\s*(?:EUR|€)",text,re.I); d=re.search(r"20\d\d-\d\d-\d\d",text)
     attrs={}
