@@ -73,3 +73,16 @@ Une implementation locale est acceptable. Les services suivants sont facultatifs
 ## Licence des donnees
 
 Chaque equipe doit verifier la licence des jeux de donnees externes utilises et l'indiquer dans sa presentation. Le dossier `data/sample-claim` est synthetique et fourni uniquement pour la demonstration.
+
+## Prototype VeriClaim (Python, hors ligne)
+
+Une implementation deterministe se trouve dans `vericlaim/`. Depuis la racine du depot, avec Python 3.10 ou plus recent :
+
+```powershell
+python -m vericlaim.cli
+python -m unittest discover -s tests -v
+```
+
+Le traitement ne requiert ni dependance externe ni cle API. Il ecrit les rapports JSON et Markdown dans `results/` (option `--output chemin`). Le moteur classe les JSON, TXT et SVG du kit ; il ne lit pas de vrais PDF et ne comprend pas les photographies. Voir `RESULTS.md` pour les mesures et limites.
+
+Flux : validation et classification -> extraction locale -> EvidenceStore -> recherche de clauses presentes -> controles de coherence et signaux heuristiques -> validation des citations -> arbitre sur donnees structurees -> rapports. Un signal de fraude ne peut pas, seul, justifier un refus.

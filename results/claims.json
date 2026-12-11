@@ -1,0 +1,904 @@
+[
+  {
+    "claim_id": "CLM-SYN-001",
+    "files": [
+      {
+        "file": "../sample-claim/damage-left-side.svg",
+        "type": "image",
+        "status": "valid"
+      },
+      {
+        "file": "../sample-claim/repair-estimate.txt",
+        "type": "pdf",
+        "status": "valid"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev-form-claims-json-incident-date-626e52",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/date",
+        "claim": "incident_date=2026-11-17",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-17"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-type-1b283d",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/type",
+        "claim": "incident_type=collision",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-description-c014bf",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/description",
+        "claim": "incident_description=Lateral impact while parking.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_description": "Lateral impact while parking."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "source_type": "form",
+        "source_ref": "claims.json#/estimated_amount_eur",
+        "claim": "estimated_amount_eur=1850",
+        "confidence": 1.0,
+        "attributes": {
+          "estimated_amount_eur": 1850
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-policy-id-1a8fb1",
+        "source_type": "form",
+        "source_ref": "claims.json#/policy_id",
+        "claim": "policy_id=POL-SYN-AUTO-001",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-001"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-image-damage-left-side-svg-svg-label-99a0c0",
+        "source_type": "image",
+        "source_ref": "damage-left-side.svg#svg-label",
+        "claim": "Synthetic SVG label: Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche. DONNEE SYNTHETIQUE - DOMMAGE LATERAL Zone a analyser : portiere avant gauche",
+        "confidence": 1.0,
+        "attributes": {
+          "label": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche. DONNEE SYNTHETIQUE - DOMMAGE LATERAL Zone a analyser : portiere avant gauche",
+          "synthetic_vector_only": true
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-doc-repair-estimate-txt-text-41a7d2",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#text",
+        "claim": "Extracted fields: {\"amount_eur\": 1850, \"document_date\": \"2026-11-18\"}",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 1850,
+          "document_date": "2026-11-18"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-01",
+        "claim": "C-01 Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-02",
+        "claim": "C-02 Mechanical failure: Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "C-03 Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "C-04 Fraud review: Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-05-5957cb",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "C-05 Deductible: When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+        },
+        "status": "validated"
+      }
+    ],
+    "coverage": {
+      "decision": "covered",
+      "policy_references": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05"
+      ]
+    },
+    "inconsistencies": [],
+    "coherence": {
+      "status": "consistent",
+      "issues": []
+    },
+    "decision": {
+      "decision": "covered",
+      "reason": "The collision is within policy dates and collision damage is included.",
+      "supporting_evidence_ids": [
+        "ev-form-claims-json-incident-date-626e52",
+        "ev-form-claims-json-incident-type-1b283d",
+        "ev-form-claims-json-incident-description-c014bf",
+        "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "ev-form-claims-json-policy-id-1a8fb1",
+        "ev-image-damage-left-side-svg-svg-label-99a0c0",
+        "ev-doc-repair-estimate-txt-text-41a7d2",
+        "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "ev-clause-auto-policy-synthetic-md-c-05-5957cb"
+      ],
+      "policy_references": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05"
+      ],
+      "fraud_risk": {
+        "score": 0,
+        "band": "low",
+        "thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "indicators": []
+      },
+      "review_reasons": []
+    },
+    "limitations": [
+      "Synthetic data only; SVG labels are not general image understanding.",
+      "Clauses use deterministic keyword rules; no semantic retrieval or external model."
+    ],
+    "expected": {
+      "claim_id": "CLM-SYN-001",
+      "coverage_decision": "covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ]
+    },
+    "processing_ms": 109.275
+  },
+  {
+    "claim_id": "CLM-SYN-002",
+    "files": [
+      {
+        "file": "../sample-claim/damage-front-bumper.svg",
+        "type": "image",
+        "status": "valid"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev-form-claims-json-incident-date-626e52",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/date",
+        "claim": "incident_date=2026-11-20",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-20"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-type-1b283d",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/type",
+        "claim": "incident_type=collision",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-description-c014bf",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/description",
+        "claim": "incident_description=Front impact at low speed.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_description": "Front impact at low speed."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "source_type": "form",
+        "source_ref": "claims.json#/estimated_amount_eur",
+        "claim": "estimated_amount_eur=4200",
+        "confidence": 1.0,
+        "attributes": {
+          "estimated_amount_eur": 4200
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-policy-id-1a8fb1",
+        "source_type": "form",
+        "source_ref": "claims.json#/policy_id",
+        "claim": "policy_id=POL-SYN-AUTO-002",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-002"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-image-damage-front-bumper-svg-svg-label-30214d",
+        "source_type": "image",
+        "source_ref": "damage-front-bumper.svg#svg-label",
+        "claim": "Synthetic SVG label: Vue avant synthetique sans dommage notable Vehicule vu de face avec un pare-chocs intact. DONNEE SYNTHETIQUE - VUE AVANT Pare-chocs avant : aucun dommage notable",
+        "confidence": 1.0,
+        "attributes": {
+          "label": "Vue avant synthetique sans dommage notable Vehicule vu de face avec un pare-chocs intact. DONNEE SYNTHETIQUE - VUE AVANT Pare-chocs avant : aucun dommage notable",
+          "synthetic_vector_only": true
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-01",
+        "claim": "C-01 Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-02",
+        "claim": "C-02 Mechanical failure: Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "C-03 Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "C-04 Fraud review: Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-05-5957cb",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "C-05 Deductible: When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+        },
+        "status": "validated"
+      }
+    ],
+    "coverage": {
+      "decision": "needs_human_review",
+      "policy_references": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05"
+      ]
+    },
+    "inconsistencies": [],
+    "coherence": {
+      "status": "consistent",
+      "issues": []
+    },
+    "decision": {
+      "decision": "needs_human_review",
+      "reason": "Repair evidence is missing; clause C-03 requires human review.",
+      "supporting_evidence_ids": [
+        "ev-form-claims-json-incident-date-626e52",
+        "ev-form-claims-json-incident-type-1b283d",
+        "ev-form-claims-json-incident-description-c014bf",
+        "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "ev-form-claims-json-policy-id-1a8fb1",
+        "ev-image-damage-front-bumper-svg-svg-label-30214d",
+        "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "ev-clause-auto-policy-synthetic-md-c-05-5957cb"
+      ],
+      "policy_references": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05"
+      ],
+      "fraud_risk": {
+        "score": 0,
+        "band": "low",
+        "thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "indicators": []
+      },
+      "review_reasons": [
+        "Repair evidence is missing; clause C-03 requires human review."
+      ]
+    },
+    "limitations": [
+      "Synthetic data only; SVG labels are not general image understanding.",
+      "Clauses use deterministic keyword rules; no semantic retrieval or external model."
+    ],
+    "expected": {
+      "claim_id": "CLM-SYN-002",
+      "coverage_decision": "undetermined",
+      "route": "human_review",
+      "fraud_risk": "unknown",
+      "required_citations": [
+        "C-03"
+      ]
+    },
+    "processing_ms": 26.455
+  },
+  {
+    "claim_id": "CLM-SYN-003",
+    "files": [
+      {
+        "file": "../sample-claim/damage-left-side.svg",
+        "type": "image",
+        "status": "valid"
+      },
+      {
+        "file": "../sample-claim/repair-estimate.txt",
+        "type": "pdf",
+        "status": "valid"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev-form-claims-json-incident-date-626e52",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/date",
+        "claim": "incident_date=2026-11-25",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-25"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-type-1b283d",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/type",
+        "claim": "incident_type=collision",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "collision"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-description-c014bf",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/description",
+        "claim": "incident_description=Major damage reported after an alleged overnight incident.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_description": "Major damage reported after an alleged overnight incident."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "source_type": "form",
+        "source_ref": "claims.json#/estimated_amount_eur",
+        "claim": "estimated_amount_eur=9800",
+        "confidence": 1.0,
+        "attributes": {
+          "estimated_amount_eur": 9800
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-policy-id-1a8fb1",
+        "source_type": "form",
+        "source_ref": "claims.json#/policy_id",
+        "claim": "policy_id=POL-SYN-AUTO-003",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-003"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-image-damage-left-side-svg-svg-label-99a0c0",
+        "source_type": "image",
+        "source_ref": "damage-left-side.svg#svg-label",
+        "claim": "Synthetic SVG label: Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche. DONNEE SYNTHETIQUE - DOMMAGE LATERAL Zone a analyser : portiere avant gauche",
+        "confidence": 1.0,
+        "attributes": {
+          "label": "Illustration synthetique d'un dommage lateral Vehicule vu de cote avec une zone rouge sur la portiere avant gauche. DONNEE SYNTHETIQUE - DOMMAGE LATERAL Zone a analyser : portiere avant gauche",
+          "synthetic_vector_only": true
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-doc-repair-estimate-txt-text-41a7d2",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#text",
+        "claim": "Extracted fields: {\"amount_eur\": 1850, \"document_date\": \"2026-11-18\"}",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 1850,
+          "document_date": "2026-11-18"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-01",
+        "claim": "C-01 Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-02",
+        "claim": "C-02 Mechanical failure: Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "C-03 Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "C-04 Fraud review: Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-05-5957cb",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "C-05 Deductible: When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+        },
+        "status": "validated"
+      }
+    ],
+    "coverage": {
+      "decision": "needs_human_review",
+      "policy_references": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05"
+      ]
+    },
+    "inconsistencies": [
+      {
+        "type": "amount_mismatch",
+        "values": [
+          9800,
+          1850
+        ],
+        "evidence_ids": [
+          "ev-form-claims-json-estimated-amount-eur-3763ee",
+          "ev-doc-repair-estimate-txt-text-41a7d2"
+        ],
+        "severity": "high",
+        "explanation": "Declared claim amount differs materially from repair estimate."
+      }
+    ],
+    "coherence": {
+      "status": "inconsistent",
+      "issues": [
+        {
+          "type": "amount_mismatch",
+          "values": [
+            9800,
+            1850
+          ],
+          "evidence_ids": [
+            "ev-form-claims-json-estimated-amount-eur-3763ee",
+            "ev-doc-repair-estimate-txt-text-41a7d2"
+          ],
+          "severity": "high",
+          "explanation": "Declared claim amount differs materially from repair estimate."
+        }
+      ]
+    },
+    "decision": {
+      "decision": "needs_human_review",
+      "reason": "Material cross-document inconsistencies require human verification.",
+      "supporting_evidence_ids": [
+        "ev-form-claims-json-incident-date-626e52",
+        "ev-form-claims-json-incident-type-1b283d",
+        "ev-form-claims-json-incident-description-c014bf",
+        "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "ev-form-claims-json-policy-id-1a8fb1",
+        "ev-image-damage-left-side-svg-svg-label-99a0c0",
+        "ev-doc-repair-estimate-txt-text-41a7d2",
+        "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "ev-clause-auto-policy-synthetic-md-c-05-5957cb"
+      ],
+      "policy_references": [
+        "C-01",
+        "C-03",
+        "C-04",
+        "C-05"
+      ],
+      "fraud_risk": {
+        "score": 0.6,
+        "band": "high",
+        "thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "indicators": [
+          {
+            "indicator": "material_amount_mismatch",
+            "weight": 0.6,
+            "explanation": "A material amount discrepancy needs verification; it is not proof of fraud.",
+            "evidence_ids": [
+              "ev-form-claims-json-estimated-amount-eur-3763ee",
+              "ev-doc-repair-estimate-txt-text-41a7d2"
+            ],
+            "kind": "observed_fact"
+          }
+        ]
+      },
+      "review_reasons": [
+        "Material cross-document inconsistencies require human verification.",
+        "High heuristic fraud risk requires review; it does not determine coverage."
+      ]
+    },
+    "limitations": [
+      "Synthetic data only; SVG labels are not general image understanding.",
+      "Clauses use deterministic keyword rules; no semantic retrieval or external model."
+    ],
+    "expected": {
+      "claim_id": "CLM-SYN-003",
+      "coverage_decision": "undetermined",
+      "route": "fraud_review",
+      "fraud_risk": "high",
+      "required_citations": [
+        "C-01",
+        "C-04"
+      ]
+    },
+    "processing_ms": 186.396
+  },
+  {
+    "claim_id": "CLM-SYN-004",
+    "files": [
+      {
+        "file": "../sample-claim/repair-estimate.txt",
+        "type": "pdf",
+        "status": "valid"
+      }
+    ],
+    "evidence": [
+      {
+        "evidence_id": "ev-form-claims-json-incident-date-626e52",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/date",
+        "claim": "incident_date=2026-11-28",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_date": "2026-11-28"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-type-1b283d",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/type",
+        "claim": "incident_type=mechanical_failure",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_type": "mechanical_failure"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-incident-description-c014bf",
+        "source_type": "form",
+        "source_ref": "claims.json#/incident/description",
+        "claim": "incident_description=Engine failure without a collision.",
+        "confidence": 1.0,
+        "attributes": {
+          "incident_description": "Engine failure without a collision."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "source_type": "form",
+        "source_ref": "claims.json#/estimated_amount_eur",
+        "claim": "estimated_amount_eur=3100",
+        "confidence": 1.0,
+        "attributes": {
+          "estimated_amount_eur": 3100
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-form-claims-json-policy-id-1a8fb1",
+        "source_type": "form",
+        "source_ref": "claims.json#/policy_id",
+        "claim": "policy_id=POL-SYN-AUTO-004",
+        "confidence": 1.0,
+        "attributes": {
+          "policy_id": "POL-SYN-AUTO-004"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-doc-repair-estimate-txt-text-41a7d2",
+        "source_type": "pdf",
+        "source_ref": "repair-estimate.txt#text",
+        "claim": "Extracted fields: {\"amount_eur\": 1850, \"document_date\": \"2026-11-18\"}",
+        "confidence": 1.0,
+        "attributes": {
+          "amount_eur": 1850,
+          "document_date": "2026-11-18"
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-01",
+        "claim": "C-01 Collision damage: Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-01",
+          "title": "Collision damage",
+          "text": "Collision damage is covered when the incident occurs between the policy effective dates and the reported damage is consistent with the declared event."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-02",
+        "claim": "C-02 Mechanical failure: Mechanical failure without an insured collision is excluded from `collision_damage` coverage.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-02",
+          "title": "Mechanical failure",
+          "text": "Mechanical failure without an insured collision is excluded from `collision_damage` coverage."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-03",
+        "claim": "C-03 Evidence requirement: The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-03",
+          "title": "Evidence requirement",
+          "text": "The claimant must provide a description of the incident and reasonable evidence of the damage. Missing evidence does not prove fraud; it requires human review."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-04",
+        "claim": "C-04 Fraud review: Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-04",
+          "title": "Fraud review",
+          "text": "Material contradictions between the declared date, the damage description, the repair estimate and available history require a fraud review. A fraud signal is not, by itself, proof of fraud."
+        },
+        "status": "validated"
+      },
+      {
+        "evidence_id": "ev-clause-auto-policy-synthetic-md-c-05-5957cb",
+        "source_type": "contract",
+        "source_ref": "auto-policy-synthetic.md#C-05",
+        "claim": "C-05 Deductible: When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount.",
+        "confidence": 1.0,
+        "attributes": {
+          "clause_id": "C-05",
+          "title": "Deductible",
+          "text": "When a covered claim is accepted, the deductible stated in the policy is subtracted from the eligible repair amount."
+        },
+        "status": "validated"
+      }
+    ],
+    "coverage": {
+      "decision": "not_covered",
+      "policy_references": [
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05"
+      ]
+    },
+    "inconsistencies": [],
+    "coherence": {
+      "status": "consistent",
+      "issues": []
+    },
+    "decision": {
+      "decision": "not_covered",
+      "reason": "The policy's verified mechanical-failure exclusion applies.",
+      "supporting_evidence_ids": [
+        "ev-form-claims-json-incident-date-626e52",
+        "ev-form-claims-json-incident-type-1b283d",
+        "ev-form-claims-json-incident-description-c014bf",
+        "ev-form-claims-json-estimated-amount-eur-3763ee",
+        "ev-form-claims-json-policy-id-1a8fb1",
+        "ev-doc-repair-estimate-txt-text-41a7d2",
+        "ev-clause-auto-policy-synthetic-md-c-01-6ab683",
+        "ev-clause-auto-policy-synthetic-md-c-02-18567f",
+        "ev-clause-auto-policy-synthetic-md-c-03-95af01",
+        "ev-clause-auto-policy-synthetic-md-c-04-6067c6",
+        "ev-clause-auto-policy-synthetic-md-c-05-5957cb"
+      ],
+      "policy_references": [
+        "C-02",
+        "C-03",
+        "C-04",
+        "C-05"
+      ],
+      "fraud_risk": {
+        "score": 0,
+        "band": "low",
+        "thresholds": {
+          "medium": 0.3,
+          "high": 0.6
+        },
+        "indicators": []
+      },
+      "review_reasons": []
+    },
+    "limitations": [
+      "Synthetic data only; SVG labels are not general image understanding.",
+      "Clauses use deterministic keyword rules; no semantic retrieval or external model."
+    ],
+    "expected": {
+      "claim_id": "CLM-SYN-004",
+      "coverage_decision": "not_covered",
+      "route": "automatic",
+      "fraud_risk": "low",
+      "required_citations": [
+        "C-02"
+      ]
+    },
+    "processing_ms": 18.455
+  }
+]
